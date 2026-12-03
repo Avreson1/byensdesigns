@@ -1,0 +1,485 @@
+/* ==========================================================================
+   BYENS DESIGNS — SECTION LAYOUTS & OFFSCREEN PERFORMANCE
+   content-visibility: auto on below-the-fold sections for rapid initial paint.
+   Zero hardcoded color values; every color references tokens.css.
+   ========================================================================== */
+
+/* === A. HERO SECTION (100svh Asymmetrical Split) === */
+.hero {
+  position: relative;
+  min-height: calc(100svh - var(--header-height));
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+  padding-block: var(--space-xl) var(--space-2xl);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-block: var(--space-2xl);
+  }
+}
+
+.hero-copy {
+  display: grid;
+  gap: var(--space-lg);
+  align-content: center;
+}
+
+.hero-title {
+  font-size: var(--text-hero);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  max-width: 14ch;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.hero-lead {
+  font-size: clamp(1rem, 1.4vw, 1.1875rem);
+  color: var(--color-text-secondary);
+  max-width: 48ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  padding-top: var(--space-xs);
+}
+
+.hero-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.hero-meta strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.hero-media {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  justify-self: center;
+}
+
+@media (min-width: 960px) {
+  .hero-media {
+    justify-self: end;
+  }
+}
+
+.hero-media__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  padding-top: var(--space-xs);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* === OFFSCREEN SECTION RENDER OPTIMIZATION === */
+.section-band {
+  padding-block: var(--space-section);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 760px;
+}
+
+.section-band--alt {
+  background-color: var(--color-bg-secondary);
+  border-block: 1px solid var(--color-border);
+}
+
+/* === D. LOOKBOOK ASYMMETRICAL EDITORIAL GRID === */
+.lookbook-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 600px) {
+  .lookbook-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .lookbook-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+
+  /* Asymmetrical editorial rhythm: 5-3-4 / 4-5-3 pattern */
+  .lookbook-card:nth-child(6n + 1) {
+    grid-column: span 5;
+  }
+  .lookbook-card:nth-child(6n + 2) {
+    grid-column: span 3;
+  }
+  .lookbook-card:nth-child(6n + 3) {
+    grid-column: span 4;
+  }
+  .lookbook-card:nth-child(6n + 4) {
+    grid-column: span 4;
+  }
+  .lookbook-card:nth-child(6n + 5) {
+    grid-column: span 5;
+  }
+  .lookbook-card:nth-child(6n + 6) {
+    grid-column: span 3;
+  }
+}
+
+.lookbook-empty {
+  grid-column: 1 / -1;
+  padding: var(--space-2xl);
+  text-align: center;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-secondary);
+}
+
+/* === E. SERVICES & PRICING MATRIX === */
+.services-matrix {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--color-border);
+  border-left: 1px solid var(--color-border);
+}
+
+@media (min-width: 640px) {
+  .services-matrix {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .services-matrix {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .service-card--featured {
+    grid-column: span 2;
+  }
+}
+
+/* === F. TAILORING PROCESS (4-STEP BLUEPRINT) === */
+.process-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 1px solid var(--color-border-inverse);
+}
+
+@media (min-width: 768px) {
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1080px) {
+  .process-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.process-step {
+  display: grid;
+  gap: var(--space-sm);
+  align-content: start;
+  padding: var(--space-xl);
+  border-bottom: 1px solid var(--color-border-inverse);
+}
+
+@media (min-width: 768px) {
+  .process-step {
+    border-right: 1px solid var(--color-border-inverse);
+  }
+}
+
+@media (min-width: 1080px) {
+  .process-step {
+    border-bottom: 0;
+  }
+  .process-step:last-child {
+    border-right: 0;
+  }
+}
+
+.process-step__num {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  line-height: 1;
+  color: var(--color-accent);
+}
+
+.process-step__title {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  color: var(--color-text-inverse);
+}
+
+.process-step__desc {
+  font-size: var(--text-sm);
+  color: var(--color-text-inverse-muted);
+}
+
+/* === G. BOOKING HUB LAYOUT === */
+.booking-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+}
+
+@media (min-width: 1024px) {
+  .booking-layout {
+    grid-template-columns: 0.36fr 0.64fr;
+    align-items: start;
+  }
+}
+
+.booking-aside {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-inverse);
+  border: 1px solid var(--color-border-strong);
+}
+
+.booking-aside__title {
+  font-size: var(--text-2xl);
+  color: var(--color-text-inverse);
+}
+
+.booking-aside__list {
+  display: grid;
+  gap: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border-inverse);
+  font-size: var(--text-sm);
+  color: var(--color-text-inverse-muted);
+}
+
+.booking-aside__list strong {
+  display: block;
+  color: var(--color-text-inverse);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+/* === H. THE ATELIER & TESTIMONIALS === */
+.atelier-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2xl);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .atelier-split {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+.atelier-copy {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.atelier-copy p {
+  color: var(--color-text-secondary);
+  max-width: 58ch;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.metric-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-block: var(--space-lg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.metric-row__value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 500;
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+
+.metric-row__label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: right;
+  color: var(--color-text-primary);
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  margin-top: var(--space-3xl);
+  padding-top: var(--space-2xl);
+  border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .testimonials-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding: var(--space-xl);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.testimonial-card__tag {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.testimonial-card__quote {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.45;
+  color: var(--color-text-primary);
+}
+
+.testimonial-card__author {
+  padding-top: var(--space-sm);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.testimonial-card__author strong {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-text-primary);
+}
+
+/* === I. FAQ SECTION === */
+.faq-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2xl);
+}
+
+@media (min-width: 900px) {
+  .faq-layout {
+    grid-template-columns: 0.4fr 0.6fr;
+    align-items: start;
+  }
+}
+
+.faq-intro .section-lead {
+  margin-top: var(--space-md);
+}
+
+/* === J. ARCHITECTURAL FOOTER === */
+.site-footer {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-inverse);
+  border-top: 1px solid var(--color-border-strong);
+  padding-top: var(--space-3xl);
+  padding-bottom: var(--space-xl);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2xl);
+  padding-bottom: var(--space-2xl);
+  border-bottom: 1px solid var(--color-border-inverse);
+}
+
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1.3fr 0.9fr 0.9fr 0.9fr;
+  }
+}
+
+.footer-heading {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text-inverse-muted);
+  margin-bottom: var(--space-md);
+}
+
+.footer-list {
+  display: grid;
+  gap: var(--space-xs);
+  font-size: var(--text-sm);
+  color: var(--color-text-inverse);
+}
+
+.footer-list a:hover {
+  color: var(--color-accent);
+}
+
+.footer-tagline {
+  margin-top: var(--space-md);
+  max-width: 34ch;
+  font-size: var(--text-sm);
+  color: var(--color-text-inverse-muted);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding-top: var(--space-lg);
+  font-size: var(--text-xs);
+  color: var(--color-text-inverse-muted);
+}
