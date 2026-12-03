@@ -158,17 +158,18 @@ export const LOOKBOOK_ITEMS = [
   // === READY-TO-WEAR (3) ===
   {
     id: 'BD-RT01',
-    title: 'Ayo Pleated Adire Shift Dress',
+    title: 'Ifunanya Emerald Wrap & Marigold Maxi Set',
     category: 'Ready-to-Wear',
     serviceKey: 'Ready-to-Wear',
     image: 'assets/lookbook/rtw-01.webp',
-    width: 900,
-    height: 1200,
-    dimensions: '900 × 1200 px (3:4)',
+    ready: true,
+    width: 750,
+    height: 1000,
+    dimensions: '750 × 1000 px (3:4)',
     startingPrice: 'From ₦XX,XXX',
     turnaround: '2–4 days',
-    fabricNotes: 'Artisanal indigo silk-cotton Adire with knife-pleated back panel and deep side-seam pockets.',
-    alt: 'Byens Designs Ayo Pleated Adire Shift Dress'
+    fabricNotes: 'Deep forest-green asymmetric wrap blouse with kimono sleeves and statement crystal clasp, paired with a fluid marigold floor-length flared skirt.',
+    alt: 'Byens Designs Ifunanya emerald asymmetric wrap blouse and marigold flared maxi skirt'
   },
   {
     id: 'BD-RT02',
