@@ -60,10 +60,16 @@
   padding-top: var(--space-xs);
 }
 
+@media (max-width: 479px) {
+  .hero-actions .btn {
+    flex: 1 1 100%;
+  }
+}
+
 .hero-meta {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-md);
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: var(--space-sm) var(--space-md);
   padding-top: var(--space-lg);
   border-top: 1px solid var(--color-border);
   font-size: var(--text-xs);
@@ -130,6 +136,7 @@
 @media (min-width: 1024px) {
   .lookbook-grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: start;
     gap: var(--space-lg);
   }
 
@@ -191,7 +198,8 @@
 .process-grid {
   display: grid;
   grid-template-columns: 1fr;
-  border: 1px solid var(--color-border-inverse);
+  border-top: 1px solid var(--color-border-inverse);
+  border-left: 1px solid var(--color-border-inverse);
 }
 
 @media (min-width: 768px) {
@@ -211,22 +219,8 @@
   gap: var(--space-sm);
   align-content: start;
   padding: var(--space-xl);
+  border-right: 1px solid var(--color-border-inverse);
   border-bottom: 1px solid var(--color-border-inverse);
-}
-
-@media (min-width: 768px) {
-  .process-step {
-    border-right: 1px solid var(--color-border-inverse);
-  }
-}
-
-@media (min-width: 1080px) {
-  .process-step {
-    border-bottom: 0;
-  }
-  .process-step:last-child {
-    border-right: 0;
-  }
 }
 
 .process-step__num {
@@ -326,9 +320,10 @@
 
 .metric-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-md);
+  gap: var(--space-xs) var(--space-md);
   padding-block: var(--space-lg);
   border-bottom: 1px solid var(--color-border);
 }
@@ -346,8 +341,14 @@
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  text-align: right;
+  text-align: left;
   color: var(--color-text-primary);
+}
+
+@media (min-width: 480px) {
+  .metric-row__label {
+    text-align: right;
+  }
 }
 
 .testimonials-grid {
@@ -427,9 +428,15 @@
   color: var(--color-text-inverse);
   border-top: 1px solid var(--color-border-strong);
   padding-top: var(--space-3xl);
-  padding-bottom: var(--space-xl);
+  padding-bottom: calc(var(--space-2xl) + 3.25rem);
   content-visibility: auto;
   contain-intrinsic-size: auto 420px;
+}
+
+@media (min-width: 768px) {
+  .site-footer {
+    padding-bottom: var(--space-xl);
+  }
 }
 
 .footer-grid {

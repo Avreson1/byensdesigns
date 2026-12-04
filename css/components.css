@@ -36,10 +36,17 @@
 
 .brand-logo img {
   width: auto;
-  height: 50px;
-  max-width: 160px;
+  height: 44px;
+  max-width: 150px;
   object-fit: contain;
   object-position: left center;
+}
+
+@media (min-width: 640px) {
+  .brand-logo img {
+    height: 50px;
+    max-width: 160px;
+  }
 }
 
 .site-footer .brand-logo {
@@ -137,13 +144,9 @@
   gap: var(--space-sm);
 }
 
-.header-cta {
-  display: none;
-}
-
-@media (min-width: 640px) {
-  .header-cta {
-    display: inline-flex;
+@media (max-width: 639px) {
+  .header-actions .header-cta {
+    display: none;
   }
 }
 
@@ -598,10 +601,11 @@ dialog::backdrop {
 
 /* === LIGHTBOX MODAL === */
 .lightbox-dialog {
-  width: min(980px, calc(100vw - 2rem));
-  max-height: calc(100dvh - 2rem);
+  width: min(980px, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
   margin: auto;
   padding: 0;
+  overflow-y: auto;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-none);
   background-color: var(--color-surface);
@@ -624,6 +628,17 @@ dialog::backdrop {
   border-bottom: 1px solid var(--color-border);
 }
 
+@media (max-width: 767px) {
+  .lightbox-media .editorial-frame {
+    aspect-ratio: 4 / 5;
+    max-height: 46dvh;
+  }
+
+  .lightbox-media .editorial-frame img {
+    object-position: center 20%;
+  }
+}
+
 @media (min-width: 768px) {
   .lightbox-media {
     border-bottom: 0;
@@ -641,7 +656,7 @@ dialog::backdrop {
   flex-direction: column;
   justify-content: space-between;
   gap: var(--space-lg);
-  padding: var(--space-xl);
+  padding: clamp(1.15rem, 3vw, 2rem);
 }
 
 .lightbox-header {
@@ -868,9 +883,15 @@ dialog::backdrop {
   background-color: var(--color-surface-elevated);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sharp);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--color-text-primary);
   transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+}
+
+@media (min-width: 640px) {
+  .input {
+    font-size: var(--text-sm);
+  }
 }
 
 .input:focus {
@@ -937,6 +958,13 @@ textarea.input {
   margin-top: var(--space-xl);
   padding-top: var(--space-lg);
   border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 639px) {
+  .form-actions .btn,
+  .booking-summary__actions .btn {
+    width: 100%;
+  }
 }
 
 /* Booking Confirmation Summary */
