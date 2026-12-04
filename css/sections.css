@@ -140,23 +140,40 @@
     gap: var(--space-lg);
   }
 
-  /* Asymmetrical editorial rhythm: 5-3-4 / 4-5-3 pattern */
-  .lookbook-card:nth-child(6n + 1) {
+  /* Asymmetrical editorial rhythm for 10 items: 5-3-4 / 4-5-3 / 3-3-3-3 */
+  .lookbook-card:nth-child(10n + 1) {
     grid-column: span 5;
   }
-  .lookbook-card:nth-child(6n + 2) {
+  .lookbook-card:nth-child(10n + 2) {
     grid-column: span 3;
   }
-  .lookbook-card:nth-child(6n + 3) {
+  .lookbook-card:nth-child(10n + 3) {
     grid-column: span 4;
   }
-  .lookbook-card:nth-child(6n + 4) {
+  .lookbook-card:nth-child(10n + 4) {
     grid-column: span 4;
   }
-  .lookbook-card:nth-child(6n + 5) {
+  .lookbook-card:nth-child(10n + 5) {
     grid-column: span 5;
   }
-  .lookbook-card:nth-child(6n + 6) {
+  .lookbook-card:nth-child(10n + 6) {
+    grid-column: span 3;
+  }
+  .lookbook-card:nth-child(10n + 7),
+  .lookbook-card:nth-child(10n + 8),
+  .lookbook-card:nth-child(10n + 9),
+  .lookbook-card:nth-child(10n + 10) {
+    grid-column: span 3;
+  }
+
+  /* Filtered subset layouts so small groups never leave awkward gaps */
+  .lookbook-grid[data-count="1"] .lookbook-card {
+    grid-column: span 5;
+  }
+  .lookbook-grid[data-count="2"] .lookbook-card {
+    grid-column: span 6;
+  }
+  .lookbook-grid[data-count="4"] .lookbook-card {
     grid-column: span 3;
   }
 }

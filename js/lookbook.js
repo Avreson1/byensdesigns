@@ -211,10 +211,24 @@ export function initLookbook() {
     closeBtn.focus();
   };
 
+  const syncFilterCounts = () => {
+    for (const btn of filterBar.querySelectorAll('.filter-btn')) {
+      const cat = btn.dataset.category;
+      const count = cat === 'all'
+        ? LOOKBOOK_ITEMS.length
+        : LOOKBOOK_ITEMS.filter((item) => item.category === cat).length;
+      const baseLabel = btn.dataset.label || btn.textContent.replace(/\s*\(\d+\)$/, '');
+      btn.dataset.label = baseLabel;
+      btn.textContent = `${baseLabel} (${count})`;
+    }
+  };
+
   const renderGrid = (category) => {
     const items = category === 'all'
       ? LOOKBOOK_ITEMS
       : LOOKBOOK_ITEMS.filter((item) => item.category === category);
+
+    grid.dataset.count = String(items.length);
 
     if (!items.length) {
       const empty = document.createElement('p');
@@ -231,6 +245,24 @@ export function initLookbook() {
     grid.replaceChildren(fragment);
   };
 
+  const applyCategory = (nextCategory, { updateHash = false } = {}) => {
+    const valid = nextCategory === 'all' || LOOKBOOK_ITEMS.some((i) => i.category === nextCategory);
+    const resolved = valid ? nextCategory : 'all';
+    currentCategory = resolved;
+
+    for (const btn of filterBar.querySelectorAll('.filter-btn')) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.category === resolved));
+    }
+    renderGrid(resolved);
+
+    if (updateHash && window.history?.replaceState) {
+      const targetUrl = resolved === 'all'
+        ? '#lookbook'
+        : `#lookbook?category=${encodeURIComponent(resolved)}`;
+      window.history.replaceState(null, '', targetUrl);
+    }
+  };
+
   filterBar.addEventListener('click', (event) => {
     const button = event.target.closest('.filter-btn');
     if (!button) return;
@@ -238,11 +270,17 @@ export function initLookbook() {
     const nextCategory = button.dataset.category;
     if (!nextCategory || nextCategory === currentCategory) return;
 
-    currentCategory = nextCategory;
-    for (const btn of filterBar.querySelectorAll('.filter-btn')) {
-      btn.setAttribute('aria-pressed', String(btn === button));
+    applyCategory(nextCategory, { updateHash: true });
+  });
+
+  // External category route trigger (e.g. #lookbook?category=Bridal or ?style=BD-BR01)
+  document.addEventListener('byens:filter-lookbook', (event) => {
+    const { category, styleId } = event.detail || {};
+    if (category) applyCategory(category);
+    if (styleId) {
+      const match = LOOKBOOK_ITEMS.find((i) => i.id.toLowerCase() === String(styleId).toLowerCase());
+      if (match) openLightbox(match);
     }
-    renderGrid(currentCategory);
   });
 
   closeBtn.addEventListener('click', () => {
@@ -266,5 +304,6 @@ export function initLookbook() {
     }));
   });
 
+  syncFilterCounts();
   renderGrid('all');
 }

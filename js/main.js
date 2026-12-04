@@ -301,6 +301,90 @@ function initScrollReveals() {
   }
 }
 
+function initRouteMapping() {
+  const CATEGORY_ALIASES = {
+    all: 'all',
+    traditional: 'Traditional / Bespoke',
+    'traditional-bespoke': 'Traditional / Bespoke',
+    bespoke: 'Traditional / Bespoke',
+    corporate: 'Corporate',
+    bridal: 'Bridal',
+    'ready-to-wear': 'Ready-to-Wear',
+    rtw: 'Ready-to-Wear'
+  };
+
+  const applyHashRoute = () => {
+    const rawHash = window.location.hash || '';
+    if (!rawHash && !window.location.search) return;
+
+    const [baseHashPart, queryPart] = rawHash.split('?');
+    const [sectionRaw, subRoute] = baseHashPart.replace(/^#/, '').split('/');
+    const params = new URLSearchParams(queryPart || window.location.search);
+
+    if (sectionRaw === 'lookbook') {
+      const requestedCategory = params.get('category') || (subRoute ? CATEGORY_ALIASES[subRoute.toLowerCase()] : '');
+      const styleId = params.get('style');
+      if (requestedCategory || styleId) {
+        document.dispatchEvent(new CustomEvent('byens:filter-lookbook', {
+          detail: {
+            category: CATEGORY_ALIASES[String(requestedCategory || '').toLowerCase()] || requestedCategory,
+            styleId
+          }
+        }));
+      }
+    }
+
+    if (sectionRaw === 'booking') {
+      const mode = params.get('mode') || subRoute;
+      if (mode === 'remote' || mode === 'studio') {
+        document.dispatchEvent(new CustomEvent('byens:booking-mode', { detail: { mode } }));
+      }
+      const serviceCategory = params.get('service');
+      const styleReference = params.get('style');
+      if (serviceCategory || styleReference) {
+        document.dispatchEvent(new CustomEvent('byens:request-style', {
+          detail: { serviceCategory: serviceCategory || '', styleReference: styleReference || '' }
+        }));
+      }
+    }
+
+    const targetSection = document.getElementById(sectionRaw);
+    if (targetSection) {
+      targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  // Highlight active primary navigation link based on scroll position
+  const navLinks = Array.from(document.querySelectorAll('.primary-nav__link[href^="#"]'));
+  const observedSections = navLinks
+    .map((link) => document.getElementById(link.getAttribute('href').slice(1)))
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && observedSections.length) {
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const activeId = `#${entry.target.id}`;
+          for (const link of navLinks) {
+            const match = link.getAttribute('href') === activeId;
+            link.classList.toggle('is-active', match);
+            if (match) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          }
+        }
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+    );
+    for (const sec of observedSections) navObserver.observe(sec);
+  }
+
+  window.addEventListener('hashchange', applyHashRoute);
+  if (window.location.hash || window.location.search) {
+    applyHashRoute();
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   hydrateBrandConfig();
   renderServices();
@@ -311,4 +395,5 @@ document.addEventListener('DOMContentLoaded', () => {
   initStickyHeader();
   initMobileDrawer();
   initScrollReveals();
+  initRouteMapping();
 });

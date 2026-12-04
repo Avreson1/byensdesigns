@@ -129,12 +129,14 @@
 }
 
 .primary-nav__link:hover,
-.primary-nav__link:focus-visible {
+.primary-nav__link:focus-visible,
+.primary-nav__link.is-active {
   color: var(--color-accent);
 }
 
 .primary-nav__link:hover::after,
-.primary-nav__link:focus-visible::after {
+.primary-nav__link:focus-visible::after,
+.primary-nav__link.is-active::after {
   transform: scaleX(1);
 }
 

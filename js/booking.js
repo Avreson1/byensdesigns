@@ -171,8 +171,20 @@ export function initBooking() {
         event.preventDefault();
         const nextIndex = index === 0 ? 1 : 0;
         activateTab(nextIndex, true);
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        activateTab(0, true);
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        activateTab(1, true);
       }
     });
+  });
+
+  document.addEventListener('byens:booking-mode', (event) => {
+    const mode = event.detail?.mode;
+    if (mode === 'remote') activateTab(1);
+    else if (mode === 'studio') activateTab(0);
   });
 
   // cm / in unit conversion & dynamic placeholder/label updates

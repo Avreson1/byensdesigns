@@ -16,147 +16,72 @@ export const SITE_CONFIG = {
 
   /**
    * ASSET SWAP SWITCH:
-   * Keep false during placeholder testing for zero 404 console errors.
-   * Set to true as soon as your 12 .webp images are saved in assets/lookbook/.
-   * Individual items can also override this with `ready: true`.
+   * All 10 Lookbook entries now reference live compressed .webp photography.
    */
-  useLiveLookbookImages: false
+  useLiveLookbookImages: true
 };
 
 export const LOOKBOOK_ITEMS = [
-  // === TRADITIONAL / BESPOKE (3) ===
   {
     id: 'BD-TR01',
-    title: 'Adanna Sculpted Iro & Buba',
+    title: 'Osisi Espresso Corseted Lace Gown',
     category: 'Traditional / Bespoke',
     serviceKey: 'Traditional / Bespoke',
     image: 'assets/lookbook/trad-01.webp',
-    width: 900,
-    height: 1200,
-    dimensions: '900 × 1200 px (3:4)',
+    ready: true,
+    width: 750,
+    height: 1000,
+    dimensions: '750 × 1000 px (3:4)',
     startingPrice: 'From ₦XX,XXX',
     turnaround: '2–3 weeks',
-    fabricNotes: 'Hand-loomed Aso-Oke bodice with internal steel-boned corset structure, architectural shoulder pleat, and silk crepe wrap.',
-    alt: 'Byens Designs Adanna Sculpted Iro and Buba in structured traditional weave'
+    fabricNotes: 'Deep espresso sequined cord lace with structured satin corset bodice, hand-beaded contour piping, and cold-shoulder straps.',
+    alt: 'Byens Designs Osisi Espresso Corseted Lace Gown with gold gele'
   },
-  {
-    id: 'BD-TR02',
-    title: 'Zainab Asymmetric Boubou',
-    category: 'Traditional / Bespoke',
-    serviceKey: 'Traditional / Bespoke',
-    image: 'assets/lookbook/trad-02.webp',
-    width: 900,
-    height: 1200,
-    dimensions: '900 × 1200 px (3:4)',
-    startingPrice: 'From ₦XX,XXX',
-    turnaround: '2–3 weeks',
-    fabricNotes: 'Fluid Mikado silk and hand-beaded collar embroidery engineered for regal drape without bulk.',
-    alt: 'Byens Designs Zainab Asymmetric Boubou with beaded neckline'
-  },
-  {
-    id: 'BD-TR03',
-    title: 'Kemi Corseted George Ensemble',
-    category: 'Traditional / Bespoke',
-    serviceKey: 'Traditional / Bespoke',
-    image: 'assets/lookbook/trad-03.webp',
-    width: 900,
-    height: 1200,
-    dimensions: '900 × 1200 px (3:4)',
-    startingPrice: 'From ₦XX,XXX',
-    turnaround: '2–3 weeks',
-    fabricNotes: 'Velvet-trimmed Intricately beaded George wrapper paired with a sculpted off-shoulder bustier and detachable peplum.',
-    alt: 'Byens Designs Kemi Corseted George Ensemble'
-  },
-
-  // === CORPORATE (3) ===
-  {
-    id: 'BD-CP01',
-    title: 'Zuri Architectural Blazer Set',
-    category: 'Corporate',
-    serviceKey: 'Corporate',
-    image: 'assets/lookbook/corp-01.webp',
-    width: 900,
-    height: 1200,
-    dimensions: '900 × 1200 px (3:4)',
-    startingPrice: 'From ₦XX,XXX',
-    turnaround: '7–10 days',
-    fabricNotes: 'Tropical-weight virgin wool blend, full horsehair chest canvas, razor peak lapels, and high-waisted wide-leg trousers.',
-    alt: 'Byens Designs Zuri Architectural Blazer Set tailored suit'
-  },
-  {
-    id: 'BD-CP02',
-    title: 'Sola Double-Breasted Midi Coatdress',
-    category: 'Corporate',
-    serviceKey: 'Corporate',
-    image: 'assets/lookbook/corp-02.webp',
-    width: 900,
-    height: 1200,
-    dimensions: '900 × 1200 px (3:4)',
-    startingPrice: 'From ₦XX,XXX',
-    turnaround: '7–10 days',
-    fabricNotes: 'Structured Italian gabardine with horn buttons, concealed princess-seam pockets, and precision waist nip.',
-    alt: 'Byens Designs Sola Double-Breasted Midi Coatdress'
-  },
-  {
-    id: 'BD-CP03',
-    title: 'Nadia Column Pencil & Cape Blouse',
-    category: 'Corporate',
-    serviceKey: 'Corporate',
-    image: 'assets/lookbook/corp-03.webp',
-    width: 900,
-    height: 1200,
-    dimensions: '900 × 1200 px (3:4)',
-    startingPrice: 'From ₦XX,XXX',
-    turnaround: '7–10 days',
-    fabricNotes: 'Breathable stretch suiting skirt paired with a crisp cotton-poplin capelet blouse and French seams.',
-    alt: 'Byens Designs Nadia Column Pencil Skirt and Cape Blouse'
-  },
-
-  // === BRIDAL (3) ===
   {
     id: 'BD-BR01',
-    title: 'Eleanor Draped Satin Reception Gown',
+    title: 'Sienna Satin One-Shoulder Reception Gown',
     category: 'Bridal',
     serviceKey: 'Bridal',
     image: 'assets/lookbook/bridal-01.webp',
-    width: 900,
-    height: 1200,
-    dimensions: '900 × 1200 px (3:4)',
+    ready: true,
+    width: 750,
+    height: 1000,
+    dimensions: '750 × 1000 px (3:4)',
     startingPrice: 'From ₦XX,XXX',
     turnaround: '4–8 weeks',
-    fabricNotes: 'Double-faced duchess satin with bias-cut hip draping, internal couture corset, and cathedral-length detachable train.',
-    alt: 'Byens Designs Eleanor Draped Satin Reception Gown'
+    fabricNotes: 'Bronze-chocolate duchess satin reception and bridal party gown with asymmetrical shoulder bow tie, sculpted waistband, and ruched side drape.',
+    alt: 'Byens Designs Sienna Satin One-Shoulder Reception Gown in bronze chocolate'
   },
   {
-    id: 'BD-BR02',
-    title: 'Tomiwa Beaded Chantilly Civil Suit',
-    category: 'Bridal',
-    serviceKey: 'Bridal',
-    image: 'assets/lookbook/bridal-02.webp',
-    width: 900,
-    height: 1200,
-    dimensions: '900 × 1200 px (3:4)',
+    id: 'BD-CP01',
+    title: 'Emerald Lattice Conference Two-Piece',
+    category: 'Corporate',
+    serviceKey: 'Corporate',
+    image: 'assets/lookbook/corp-01.webp',
+    ready: true,
+    width: 750,
+    height: 1000,
+    dimensions: '750 × 1000 px (3:4)',
     startingPrice: 'From ₦XX,XXX',
-    turnaround: '4–8 weeks',
-    fabricNotes: 'Ivory crepe-tailored bridal jacket layered over a hand-appliquéd French Chantilly lace column dress.',
-    alt: 'Byens Designs Tomiwa Beaded Chantilly Civil Suit'
+    turnaround: '7–10 days',
+    fabricNotes: 'Forest-green geometric print tailored blouse and pencil midi skirt featuring hand-woven architectural lattice-cut sleeves and hemline.',
+    alt: 'Byens Designs Emerald Lattice Conference Two-Piece tailored suit set'
   },
   {
-    id: 'BD-BR03',
-    title: 'Ifeoma Velvet Traditional Bridal Gown',
-    category: 'Bridal',
-    serviceKey: 'Bridal',
-    image: 'assets/lookbook/bridal-03.webp',
-    width: 900,
-    height: 1200,
-    dimensions: '900 × 1200 px (3:4)',
+    id: 'BD-TR02',
+    title: 'Wuye Chocolate Sequined Lace Gown',
+    category: 'Traditional / Bespoke',
+    serviceKey: 'Traditional / Bespoke',
+    image: 'assets/lookbook/trad-02.webp',
+    ready: true,
+    width: 750,
+    height: 1000,
+    dimensions: '750 × 1000 px (3:4)',
     startingPrice: 'From ₦XX,XXX',
-    turnaround: '4–8 weeks',
-    fabricNotes: 'Silk velvet and hand-strung crystal lattice work with sculpted basque waist and custom veil coordination.',
-    alt: 'Byens Designs Ifeoma Velvet Traditional Bridal Gown'
+    turnaround: '2–3 weeks',
+    fabricNotes: 'Floor-length chocolate sequined lace ensemble with sweetheart satin corset, beaded bodice trim, and sheer flared bell sleeves.',
+    alt: 'Byens Designs Wuye Chocolate Sequined Lace Gown with sheer bell sleeves'
   },
-
-  // === READY-TO-WEAR (3) ===
   {
     id: 'BD-RT01',
     title: 'Ifunanya Emerald Wrap & Marigold Maxi Set',
@@ -173,32 +98,79 @@ export const LOOKBOOK_ITEMS = [
     alt: 'Byens Designs Ifunanya emerald asymmetric wrap blouse and marigold flared maxi skirt'
   },
   {
+    id: 'BD-TR03',
+    title: 'Crimson Flame Adire Column Gown',
+    category: 'Traditional / Bespoke',
+    serviceKey: 'Traditional / Bespoke',
+    image: 'assets/lookbook/trad-03.webp',
+    ready: true,
+    width: 750,
+    height: 1000,
+    dimensions: '750 × 1000 px (3:4)',
+    startingPrice: 'From ₦XX,XXX',
+    turnaround: '2–3 weeks',
+    fabricNotes: 'Hand-dyed crimson, coral, and obsidian silk-cotton Adire column silhouette with structured puff sleeves, beaded cuff fringe, and sweetheart neckline.',
+    alt: 'Byens Designs Crimson Flame Adire Column Gown with burgundy gele'
+  },
+  {
     id: 'BD-RT02',
-    title: 'Lola Cropped Trench & Culotte Set',
+    title: 'Blush Button-Front Tiered Maxi Dress',
     category: 'Ready-to-Wear',
     serviceKey: 'Ready-to-Wear',
     image: 'assets/lookbook/rtw-02.webp',
-    width: 900,
-    height: 1200,
-    dimensions: '900 × 1200 px (3:4)',
+    ready: true,
+    width: 750,
+    height: 1000,
+    dimensions: '750 × 1000 px (3:4)',
     startingPrice: 'From ₦XX,XXX',
     turnaround: '2–4 days',
-    fabricNotes: 'Crisp cotton-twill cropped storm-flap jacket paired with tailored box-pleat culottes.',
-    alt: 'Byens Designs Lola Cropped Trench and Culotte Set'
+    fabricNotes: 'Breathable blush cotton-poplin maxi dress featuring a sculpted sweetheart bodice, fabric-covered button placket, ruffled cap sleeves, and tiered skirt.',
+    alt: 'Byens Designs Blush Button-Front Tiered Maxi Dress'
+  },
+  {
+    id: 'BD-TR04',
+    title: 'Amina Turquoise Ankara & Lace Ipele Set',
+    category: 'Traditional / Bespoke',
+    serviceKey: 'Traditional / Bespoke',
+    image: 'assets/lookbook/trad-04.webp',
+    ready: true,
+    width: 750,
+    height: 1000,
+    dimensions: '750 × 1000 px (3:4)',
+    startingPrice: 'From ₦XX,XXX',
+    turnaround: '2–3 weeks',
+    fabricNotes: 'Turquoise and gold medallion Ankara floor-length gown tailored with dramatic flared sleeves and paired with a pearl-beaded ivory lace shoulder ipele.',
+    alt: 'Byens Designs Amina Turquoise Ankara gown with pearl-studded ivory lace ipele'
   },
   {
     id: 'BD-RT03',
-    title: 'Dara Linen Wrap Kaftan',
+    title: 'Savanna Botanical Contrast-Trim Kimono',
     category: 'Ready-to-Wear',
     serviceKey: 'Ready-to-Wear',
     image: 'assets/lookbook/rtw-03.webp',
-    width: 900,
-    height: 1200,
-    dimensions: '900 × 1200 px (3:4)',
+    ready: true,
+    width: 750,
+    height: 1000,
+    dimensions: '750 × 1000 px (3:4)',
     startingPrice: 'From ₦XX,XXX',
     turnaround: '2–4 days',
-    fabricNotes: 'Heavyweight Belgian linen with contrasting topstitching, belted waist channel, and split kimono sleeves.',
-    alt: 'Byens Designs Dara Linen Wrap Kaftan'
+    fabricNotes: 'Earth-brown and monochrome botanical print fluid kimono jacket finished with solid cocoa lapels and wide contrast sleeve bands.',
+    alt: 'Byens Designs Savanna Botanical Contrast-Trim Kimono jacket'
+  },
+  {
+    id: 'BD-RT04',
+    title: 'Koko Geometric Ruffle-Strap Corset Dress',
+    category: 'Ready-to-Wear',
+    serviceKey: 'Ready-to-Wear',
+    image: 'assets/lookbook/rtw-04.webp',
+    ready: true,
+    width: 750,
+    height: 1000,
+    dimensions: '750 × 1000 px (3:4)',
+    startingPrice: 'From ₦XX,XXX',
+    turnaround: '2–4 days',
+    fabricNotes: 'Espresso and ivory graphic geometric print bustier dress featuring panel-boned cups, gathered ruffle shoulder straps, and a matching choker band.',
+    alt: 'Byens Designs Koko Geometric Ruffle-Strap Corset Dress'
   }
 ];
 
