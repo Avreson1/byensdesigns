@@ -11,7 +11,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-height) + var(--space-lg));
+  scroll-padding-top: calc(var(--header-height) + var(--space-6));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -42,6 +42,10 @@ blockquote,
 dl,
 dd {
   margin: 0;
+}
+
+p {
+  max-width: 65ch;
 }
 
 ul,
@@ -92,28 +96,28 @@ a {
 .skip-link {
   position: fixed;
   top: -100%;
-  left: var(--space-md);
+  left: var(--space-4);
   z-index: 100;
-  padding: var(--space-sm) var(--space-md);
+  padding: var(--space-3) var(--space-4);
   background-color: var(--color-bg-dark);
-  color: var(--color-text-inverse);
+  color: var(--color-accent-dark);
   font-size: var(--text-sm);
   font-weight: 600;
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid var(--color-accent-dark);
 }
 
 .skip-link:focus {
-  top: var(--space-md);
+  top: var(--space-4);
 }
 
-/* Typography System */
+/* Editorial Typography System */
 .display-title,
 h1,
 h2 {
   font-family: var(--font-display);
   font-weight: 500;
-  line-height: 1.06;
-  letter-spacing: -0.02em;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
 }
 
 h3,
@@ -123,21 +127,27 @@ h4 {
   line-height: 1.25;
 }
 
+.mono-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-xs);
+  gap: var(--space-2);
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-text-secondary);
 }
 
 .eyebrow::before {
   content: "";
   display: inline-block;
-  width: 20px;
+  width: var(--space-4);
   height: 1px;
   background-color: currentColor;
 }
@@ -152,30 +162,39 @@ h4 {
 
 .section-header {
   display: grid;
-  gap: var(--space-md);
-  margin-bottom: var(--space-2xl);
-  padding-bottom: var(--space-lg);
+  gap: var(--space-4);
+  margin-bottom: var(--space-12);
+  padding-bottom: var(--space-6);
   border-bottom: 1px solid var(--color-border);
 }
 
 @media (min-width: 768px) {
   .section-header {
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     align-items: end;
-    gap: var(--space-xl);
+    gap: var(--space-8);
+  }
+
+  .section-header > :first-child {
+    grid-column: span 7;
+  }
+
+  .section-header > .section-lead {
+    grid-column: span 5;
   }
 }
 
 .section-title {
   font-size: var(--text-3xl);
   color: var(--color-text-primary);
+  margin-top: var(--space-2);
 }
 
 .section-lead {
   font-size: var(--text-base);
+  line-height: 1.6;
   color: var(--color-text-secondary);
-  max-width: 48ch;
-  justify-self: start;
+  max-width: 65ch;
 }
 
 .section-dark {
@@ -220,7 +239,7 @@ h4 {
 @media (prefers-reduced-motion: no-preference) {
   .js-ready .reveal {
     opacity: 0;
-    transform: translate3d(0, 18px, 0);
+    transform: translate3d(0, 16px, 0);
     transition:
       opacity var(--duration-slow) var(--ease-editorial),
       transform var(--duration-slow) var(--ease-editorial);

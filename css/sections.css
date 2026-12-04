@@ -1,16 +1,21 @@
 /* ==========================================================================
    BYENS DESIGNS — SECTION LAYOUTS & OFFSCREEN PERFORMANCE
-   content-visibility: auto on below-the-fold sections for rapid initial paint.
-   Zero hardcoded color values; every color references tokens.css.
+   Asymmetric 12-column editorial grids, CSS-only architectural micro-textures,
+   and content-visibility: auto on below-the-fold sections.
    ========================================================================== */
 
-/* === A. HERO SECTION (100svh Asymmetrical Dark Obsidian Split) === */
+/* === A. HERO SECTION (100svh Asymmetric 12-Col Dark Obsidian Split) === */
 .hero {
   position: relative;
   min-height: calc(100svh - var(--header-height));
   display: flex;
   align-items: stretch;
   background-color: var(--color-bg-dark);
+  background-image:
+    radial-gradient(ellipse 70% 55% at 72% 0%, var(--color-spotlight), transparent 70%),
+    linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 100% 100%, 64px 64px, 64px 64px;
   color: var(--color-text-inverse);
   border-bottom: 1px solid var(--color-border-inverse);
 }
@@ -18,29 +23,37 @@
 .hero-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-xl);
-  padding-block: var(--space-xl) var(--space-2xl);
+  gap: var(--space-8);
+  padding-block: var(--space-8) var(--space-12);
   align-items: center;
 }
 
 @media (min-width: 960px) {
   .hero-grid {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: clamp(2rem, 5vw, 5rem);
-    padding-block: var(--space-2xl);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-12);
+    padding-block: var(--space-12);
+  }
+
+  .hero-copy {
+    grid-column: span 7;
+  }
+
+  .hero-media {
+    grid-column: span 5;
   }
 }
 
 .hero-copy {
   display: grid;
-  gap: var(--space-lg);
+  gap: var(--space-6);
   align-content: center;
 }
 
 .hero-title {
   font-size: var(--text-hero);
   line-height: 0.98;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   max-width: 14ch;
   color: var(--color-text-inverse);
 }
@@ -51,16 +64,16 @@
 }
 
 .hero-lead {
-  font-size: clamp(1rem, 1.4vw, 1.1875rem);
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
   color: var(--color-text-inverse-muted);
-  max-width: 48ch;
+  max-width: 52ch;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-sm);
-  padding-top: var(--space-xs);
+  gap: var(--space-3);
+  padding-top: var(--space-2);
 }
 
 @media (max-width: 479px) {
@@ -72,19 +85,27 @@
 .hero-meta {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
-  gap: var(--space-sm) var(--space-md);
-  padding-top: var(--space-lg);
+  gap: var(--space-3) var(--space-4);
+  padding-top: var(--space-6);
   border-top: 1px solid var(--color-border-inverse);
   font-size: var(--text-xs);
   color: var(--color-text-inverse-muted);
 }
 
+.hero-meta > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
 .hero-meta strong {
   display: block;
-  font-family: var(--font-display);
+  margin-top: var(--space-1);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 1.25rem;
   font-weight: 500;
-  color: var(--color-accent-dark);
+  color: var(--color-text-inverse);
 }
 
 .hero-media {
@@ -95,7 +116,6 @@
 }
 
 .hero-media .editorial-frame {
-  border-color: var(--color-border-inverse);
   background-color: var(--color-surface-dark);
 }
 
@@ -108,8 +128,9 @@
 .hero-media__caption {
   display: flex;
   justify-content: space-between;
-  gap: var(--space-sm);
-  padding-top: var(--space-xs);
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -128,11 +149,11 @@
   border-block: 1px solid var(--color-border);
 }
 
-/* === D. LOOKBOOK ASYMMETRICAL EDITORIAL GRID === */
+/* === D. LOOKBOOK ASYMMETRICAL 12-COLUMN EDITORIAL GRID === */
 .lookbook-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-lg);
+  gap: var(--space-6);
 }
 
 @media (min-width: 600px) {
@@ -145,10 +166,10 @@
   .lookbook-grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     align-items: start;
-    gap: var(--space-lg);
+    gap: var(--space-6);
   }
 
-  /* Asymmetrical editorial rhythm for 10 items: 5-3-4 / 4-5-3 / 3-3-3-3 */
+  /* Asymmetric 12-col editorial rhythm for 10 items: 5-3-4 / 4-5-3 / 3-3-3-3 */
   .lookbook-card:nth-child(10n + 1) {
     grid-column: span 5;
   }
@@ -174,7 +195,7 @@
     grid-column: span 3;
   }
 
-  /* Filtered subset layouts so small groups never leave awkward gaps */
+  /* Filtered subset layouts */
   .lookbook-grid[data-count="1"] .lookbook-card {
     grid-column: span 5;
   }
@@ -188,14 +209,14 @@
 
 .lookbook-empty {
   grid-column: 1 / -1;
-  padding: var(--space-2xl);
+  padding: var(--space-12);
   text-align: center;
   border: 1px solid var(--color-border);
   background-color: var(--color-surface);
   color: var(--color-text-secondary);
 }
 
-/* === E. SERVICES & PRICING MATRIX === */
+/* === E. SERVICES & PRICING MATRIX (Asymmetric 12-Col Editorial Grid) === */
 .services-matrix {
   display: grid;
   grid-template-columns: 1fr;
@@ -211,20 +232,37 @@
 
 @media (min-width: 1024px) {
   .services-matrix {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 
-  .service-card--featured {
-    grid-column: span 2;
+  .service-card:nth-child(1) {
+    grid-column: span 7;
+  }
+  .service-card:nth-child(2) {
+    grid-column: span 5;
+  }
+  .service-card:nth-child(3),
+  .service-card:nth-child(4),
+  .service-card:nth-child(5) {
+    grid-column: span 4;
   }
 }
 
-/* === F. TAILORING PROCESS (4-STEP BLUEPRINT) === */
+/* === F. TAILORING PROCESS (4-STEP BLUEPRINT + Hairline Micro-Texture) === */
+#process {
+  background-color: var(--color-bg-dark);
+  background-image:
+    linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
 .process-grid {
   display: grid;
   grid-template-columns: 1fr;
   border-top: 1px solid var(--color-border-inverse);
   border-left: 1px solid var(--color-border-inverse);
+  background-color: var(--color-bg-dark-elevated);
 }
 
 @media (min-width: 768px) {
@@ -241,23 +279,25 @@
 
 .process-step {
   display: grid;
-  gap: var(--space-sm);
+  gap: var(--space-3);
   align-content: start;
-  padding: var(--space-xl);
+  padding: var(--space-8);
   border-right: 1px solid var(--color-border-inverse);
   border-bottom: 1px solid var(--color-border-inverse);
 }
 
 .process-step__num {
-  font-family: var(--font-display);
-  font-size: 2.25rem;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 1.5rem;
+  font-weight: 500;
   line-height: 1;
   color: var(--color-accent-dark);
 }
 
 .process-step__title {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.375rem;
   font-weight: 500;
   color: var(--color-text-inverse);
 }
@@ -267,24 +307,32 @@
   color: var(--color-text-inverse-muted);
 }
 
-/* === G. BOOKING HUB LAYOUT === */
+/* === G. BOOKING HUB LAYOUT (Asymmetric 5/7 Split) === */
 .booking-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-xl);
+  gap: var(--space-8);
 }
 
 @media (min-width: 1024px) {
   .booking-layout {
-    grid-template-columns: 0.36fr 0.64fr;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     align-items: start;
+  }
+
+  .booking-aside {
+    grid-column: span 4;
+  }
+
+  .booking-panel {
+    grid-column: span 8;
   }
 }
 
 .booking-aside {
   display: grid;
-  gap: var(--space-lg);
-  padding: var(--space-xl);
+  gap: var(--space-6);
+  padding: var(--space-8);
   background-color: var(--color-bg-dark);
   color: var(--color-text-inverse);
   border: 1px solid var(--color-border-strong);
@@ -295,14 +343,18 @@
 }
 
 .booking-aside__title {
+  font-family: var(--font-display);
   font-size: var(--text-2xl);
+  font-weight: 500;
+  line-height: 1.1;
+  margin-top: var(--space-2);
   color: var(--color-text-inverse);
 }
 
 .booking-aside__list {
   display: grid;
-  gap: var(--space-md);
-  padding-top: var(--space-md);
+  gap: var(--space-4);
+  padding-top: var(--space-4);
   border-top: 1px solid var(--color-border-inverse);
   font-size: var(--text-sm);
   color: var(--color-text-inverse-muted);
@@ -311,34 +363,42 @@
 .booking-aside__list strong {
   display: block;
   color: var(--color-text-inverse);
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  margin-bottom: 2px;
+  margin-bottom: var(--space-1);
 }
 
-/* === H. THE ATELIER & TESTIMONIALS === */
+/* === H. THE ATELIER & TESTIMONIALS (12-Col Asymmetric Split) === */
 .atelier-split {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-2xl);
+  gap: var(--space-12);
   align-items: start;
 }
 
 @media (min-width: 900px) {
   .atelier-split {
-    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .atelier-copy {
+    grid-column: span 7;
+  }
+
+  .metrics-grid {
+    grid-column: span 5;
   }
 }
 
 .atelier-copy {
   display: grid;
-  gap: var(--space-md);
+  gap: var(--space-4);
 }
 
 .atelier-copy p {
   color: var(--color-text-secondary);
-  max-width: 58ch;
 }
 
 .metrics-grid {
@@ -352,26 +412,27 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-xs) var(--space-md);
-  padding-block: var(--space-lg);
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-6);
   border-bottom: 1px solid var(--color-border);
 }
 
 .metric-row__value {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
   font-weight: 500;
-  color: var(--color-accent);
+  color: var(--color-text-primary);
   white-space: nowrap;
 }
 
 .metric-row__label {
-  font-size: var(--text-sm);
+  font-size: var(--text-xs);
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   text-align: left;
-  color: var(--color-text-primary);
+  color: var(--color-text-secondary);
 }
 
 @media (min-width: 480px) {
@@ -383,9 +444,9 @@
 .testimonials-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-lg);
-  margin-top: var(--space-3xl);
-  padding-top: var(--space-2xl);
+  gap: var(--space-6);
+  margin-top: var(--space-16);
+  padding-top: var(--space-12);
   border-top: 1px solid var(--color-border);
 }
 
@@ -395,33 +456,51 @@
   }
 }
 
+@media (min-width: 1024px) {
+  .testimonials-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .testimonial-card:nth-child(1) {
+    grid-column: span 5;
+  }
+  .testimonial-card:nth-child(2) {
+    grid-column: span 4;
+  }
+  .testimonial-card:nth-child(3) {
+    grid-column: span 3;
+  }
+}
+
 .testimonial-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--space-lg);
-  padding: var(--space-xl);
+  gap: var(--space-6);
+  padding: var(--space-8);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
 }
 
 .testimonial-card__tag {
+  font-family: var(--font-mono);
   font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-text-muted);
 }
 
 .testimonial-card__quote {
+  margin-top: var(--space-3);
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.1875rem;
   line-height: 1.45;
   color: var(--color-text-primary);
 }
 
 .testimonial-card__author {
-  padding-top: var(--space-sm);
+  padding-top: var(--space-3);
   border-top: 1px solid var(--color-border);
   font-size: var(--text-xs);
   color: var(--color-text-muted);
@@ -433,67 +512,89 @@
   color: var(--color-text-primary);
 }
 
-/* === I. FAQ SECTION === */
+/* === I. FAQ SECTION (Asymmetric 5/7 Split) === */
 .faq-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-2xl);
+  gap: var(--space-12);
 }
 
 @media (min-width: 900px) {
   .faq-layout {
-    grid-template-columns: 0.4fr 0.6fr;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     align-items: start;
+  }
+
+  .faq-intro {
+    grid-column: span 5;
+  }
+
+  .faq-list {
+    grid-column: span 7;
   }
 }
 
 .faq-intro .section-lead {
-  margin-top: var(--space-md);
+  margin-top: var(--space-4);
 }
 
 /* === J. ARCHITECTURAL FOOTER === */
 .site-footer {
   background-color: var(--color-bg-dark);
   color: var(--color-text-inverse);
-  border-top: 1px solid var(--color-border-strong);
-  padding-top: var(--space-3xl);
-  padding-bottom: calc(var(--space-2xl) + 3.25rem);
+  border-top: 1px solid var(--color-border-inverse);
+  padding-top: var(--space-16);
+  padding-bottom: calc(var(--space-12) + var(--space-12));
   content-visibility: auto;
   contain-intrinsic-size: auto 420px;
 }
 
 @media (min-width: 768px) {
   .site-footer {
-    padding-bottom: var(--space-xl);
+    padding-bottom: var(--space-8);
   }
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-2xl);
-  padding-bottom: var(--space-2xl);
+  gap: var(--space-12);
+  padding-bottom: var(--space-12);
   border-bottom: 1px solid var(--color-border-inverse);
 }
 
 @media (min-width: 768px) {
   .footer-grid {
-    grid-template-columns: 1.3fr 0.9fr 0.9fr 0.9fr;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .footer-grid > :nth-child(1) {
+    grid-column: span 5;
+  }
+  .footer-grid > :nth-child(2) {
+    grid-column: span 3;
+  }
+  .footer-grid > :nth-child(3) {
+    grid-column: span 2;
+  }
+  .footer-grid > :nth-child(4) {
+    grid-column: span 2;
   }
 }
 
 .footer-heading {
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-text-inverse-muted);
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--space-4);
 }
 
 .footer-list {
   display: grid;
-  gap: var(--space-xs);
+  gap: var(--space-2);
   font-size: var(--text-sm);
   color: var(--color-text-inverse);
 }
@@ -503,7 +604,7 @@
 }
 
 .footer-tagline {
-  margin-top: var(--space-md);
+  margin-top: var(--space-4);
   max-width: 34ch;
   font-size: var(--text-sm);
   color: var(--color-text-inverse-muted);
@@ -514,8 +615,9 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-md);
-  padding-top: var(--space-lg);
+  gap: var(--space-4);
+  padding-top: var(--space-6);
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--color-text-inverse-muted);
 }

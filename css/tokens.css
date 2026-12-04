@@ -1,59 +1,66 @@
 /* ==========================================================================
-   BYENS DESIGNS — CENTRALIZED DESIGN TOKENS (OFFICIAL BRAND PALETTE)
-   Single source of truth for brand palette, typography, spacing, and motion.
+   BYENS DESIGNS — CENTRALIZED DESIGN TOKENS
+   Strict 60-30-10 color architecture & 4px/8px spatial scale.
    ========================================================================== */
 
 :root {
-  /* === OFFICIAL BYENS DESIGNS BRAND TOKENS === */
-  --color-brand-purple: #7B2BB8;       /* Primary brand color — light CTAs, active tabs, highlights */
-  --color-brand-purple-dark: #5D1F8E;  /* Hover/pressed state for primary buttons */
-  --color-brand-yellow: #F3FF00;       /* High-energy accent — dark-section highlights, marquee, badges */
-  --color-brand-yellow-hover: #DCE800; /* Subtle deepened yellow hover on dark sections */
+  /* === 10% ACCENT BUDGET (CTAs, active indicators, focus rings, marquee) === */
+  --color-brand-purple: #7B2BB8;
+  --color-brand-purple-dark: #5D1F8E;
+  --color-brand-yellow: #F3FF00;
+  --color-brand-yellow-hover: #DCE800;
 
-  /* Core Surfaces & Grounds */
-  --color-bg-primary: #F8F7F4;         /* Clean neutral light canvas */
-  --color-bg-secondary: #EFECE6;       /* Soft warm neutral alternating band */
-  --color-bg-dark: #0E0E0E;            /* Deep obsidian canvas — Hero, Marquee, Process, Footer */
-  --color-surface: #FFFFFF;            /* Crisp white — cards, inputs, modals */
-  --color-surface-elevated: #FAF9F6;   /* Elevated paper surface */
-  --color-surface-dark: #181818;       /* Charcoal — dark surface containers */
+  /* === 60% DOMINANT CANVASES === */
+  --color-bg-primary: #F8F7F4;         /* Calibrated Warm Stone */
+  --color-bg-secondary: #F1EFEA;       /* Subtle warm stone alternating band */
+  --color-bg-dark: #0E0E0E;            /* Deep Obsidian */
+  --color-bg-dark-elevated: #121212;   /* Deep Zinc */
 
-  /* Typography Colors (WCAG AA/AAA Compliant) */
-  --color-text-primary: #141414;       /* Primary ink on light canvas */
-  --color-text-secondary: #4B4843;     /* Secondary ink on light canvas */
-  --color-text-muted: #66625B;         /* Muted metadata ink on light canvas */
-  --color-text-inverse: #F8F7F4;       /* Primary ink on obsidian canvas */
-  --color-text-inverse-muted: #C7C3BC; /* Muted ink on obsidian canvas */
+  /* === 30% SECONDARY SURFACES, STRUCTURE & COPY === */
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #FAF9F6;
+  --color-surface-dark: #181818;
+
+  --color-text-primary: #141414;
+  --color-text-secondary: #52525B;
+  --color-text-muted: #5C5C66;         /* >= 5.5:1 on Warm Stone */
+  --color-text-inverse: #F8F7F4;
+  --color-text-inverse-muted: #A1A1AA; /* >= 7.2:1 on Obsidian */
+
+  --color-border: rgba(20, 20, 20, 0.12);
+  --color-border-strong: rgba(20, 20, 20, 0.88);
+  --color-border-inverse: rgba(255, 255, 255, 0.12);
+
+  /* Architectural Micro-Textures & Image Hairlines */
+  --color-grid-line: rgba(255, 255, 255, 0.04);
+  --color-spotlight: rgba(255, 255, 255, 0.035);
+  --color-frame-ring: rgba(0, 0, 0, 0.08);
+  --color-frame-ring-dark: rgba(255, 255, 255, 0.12);
 
   /* Semantic Accent Mappings */
   --color-accent: var(--color-brand-purple);
   --color-accent-hover: var(--color-brand-purple-dark);
   --color-accent-contrast: #FFFFFF;
-  --color-accent-tint: rgba(123, 43, 184, 0.08);
 
   --color-accent-dark: var(--color-brand-yellow);
   --color-accent-dark-hover: var(--color-brand-yellow-hover);
   --color-accent-dark-contrast: var(--color-bg-dark);
 
-  /* Architectural Hairline Borders & Dividers */
-  --color-border: #DCD7CE;
-  --color-border-strong: #141414;
-  --color-border-inverse: rgba(248, 247, 244, 0.22);
-
   /* Semantic Feedback */
   --color-success: #1D5E3A;
-  --color-success-bg: rgba(29, 94, 58, 0.09);
+  --color-success-bg: rgba(29, 94, 58, 0.08);
   --color-error: #B31B1B;
   --color-error-bg: rgba(179, 27, 27, 0.08);
 
   /* Overlays & Concierge */
-  --color-backdrop: rgba(14, 14, 14, 0.8);
+  --color-backdrop: rgba(14, 14, 14, 0.82);
   --color-whatsapp: #128C7E;
   --color-whatsapp-hover: #0E6F64;
 
   /* === TYPOGRAPHY === */
   --font-display: 'Bodoni Moda', Georgia, 'Times New Roman', serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Fluid Type Scale */
   --text-xs: 0.75rem;      /* 12px */
@@ -62,19 +69,30 @@
   --text-lg: 1.125rem;     /* 18px */
   --text-xl: 1.375rem;     /* 22px */
   --text-2xl: clamp(1.5rem, 2.5vw, 2rem);
-  --text-3xl: clamp(2rem, 4vw, 3rem);
-  --text-hero: clamp(2.65rem, 6.2vw, 5.25rem);
+  --text-3xl: clamp(2rem, 3.8vw, 3rem);
+  --text-hero: clamp(2.5rem, 5.8vw, 5rem);
 
-  /* === SPACING & LAYOUT === */
-  --space-2xs: 0.25rem;
-  --space-xs: 0.5rem;
-  --space-sm: 0.75rem;
-  --space-md: 1rem;
-  --space-lg: 1.5rem;
-  --space-xl: 2rem;
-  --space-2xl: 3rem;
-  --space-3xl: 4.5rem;
-  --space-section: clamp(3.5rem, 7vw, 6.5rem);
+  /* === STRICT 4px / 8px SPATIAL SCALE === */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Semantic Spacing Aliases */
+  --space-2xs: var(--space-1);
+  --space-xs: var(--space-2);
+  --space-sm: var(--space-3);
+  --space-md: var(--space-4);
+  --space-lg: var(--space-6);
+  --space-xl: var(--space-8);
+  --space-2xl: var(--space-12);
+  --space-3xl: var(--space-16);
+  --space-section: clamp(3.5rem, 7vw, 6rem); /* 56px to 96px */
 
   --container-max: 1380px;
   --gutter: clamp(1rem, 3.5vw, 2.5rem);
@@ -84,15 +102,14 @@
   --radius-none: 0px;
   --radius-sharp: 2px;
 
-  /* Elevation (Minimalist flat + crisp hairline border) */
-  --shadow-subtle: 0 12px 32px rgba(14, 14, 14, 0.08);
-  --shadow-modal: 0 24px 64px rgba(14, 14, 14, 0.35);
+  /* Elevation (Hairline + top-layer modal shadow only) */
+  --shadow-modal: 0 24px 64px rgba(14, 14, 14, 0.36);
 
-  /* === MOTION === */
+  /* === MOTION (150ms crisp interactive transitions) === */
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 180ms;
-  --duration-base: 320ms;
-  --duration-slow: 600ms;
+  --duration-fast: 150ms;
+  --duration-base: 280ms;
+  --duration-slow: 560ms;
 
   /* === LAYERING === */
   --z-sticky: 40;

@@ -1,6 +1,7 @@
 /* ==========================================================================
    BYENS DESIGNS — REUSABLE UI COMPONENTS
-   Sharp architectural geometry (0–2px radius), 1px hairlines, zero hex values.
+   Sharp architectural geometry (0–2px radius), 1px hairlines, zero hex values,
+   strict 4px/8px spatial scale, and 60-30-10 color discipline.
    ========================================================================== */
 
 /* === HEADER & DROP-IN BRAND LOGO === */
@@ -11,11 +12,13 @@
   height: var(--header-height);
   background-color: var(--color-bg-primary);
   border-bottom: 1px solid var(--color-border);
-  transition: background-color var(--duration-fast) ease, border-color var(--duration-fast) ease;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease;
 }
 
 .site-header.is-scrolled {
-  background-color: var(--color-surface-elevated);
+  background-color: var(--color-surface);
   border-bottom-color: var(--color-border-strong);
 }
 
@@ -23,66 +26,38 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-md);
+  gap: var(--space-4);
   height: 100%;
 }
 
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  height: 52px;
+  min-height: 44px;
   flex-shrink: 0;
 }
 
 .brand-logo img {
   width: auto;
   height: 44px;
-  max-width: 150px;
+  max-width: 152px;
   object-fit: contain;
   object-position: left center;
 }
 
 @media (min-width: 640px) {
   .brand-logo img {
-    height: 50px;
+    height: 48px;
     max-width: 160px;
   }
 }
 
 .site-footer .brand-logo {
-  height: 68px;
-}
-
-.site-footer .brand-logo img {
   height: 64px;
 }
 
-.brand-wordmark {
-  display: inline-flex;
-  flex-direction: column;
-  line-height: 1;
-}
-
-.brand-wordmark__main {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.brand-wordmark__sub {
-  font-size: 0.5625rem;
-  font-weight: 600;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-  margin-top: 3px;
-}
-
-.brand-logo--inverse .brand-wordmark__sub {
-  color: var(--color-text-inverse-muted);
+.site-footer .brand-logo img {
+  height: 60px;
 }
 
 /* Desktop Navigation */
@@ -94,23 +69,25 @@
   .primary-nav {
     display: flex;
     align-items: center;
-    gap: var(--space-lg);
+    gap: var(--space-6);
   }
 }
 
 .primary-nav__list {
   display: flex;
   align-items: center;
-  gap: var(--space-lg);
+  gap: var(--space-6);
 }
 
 .primary-nav__link {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  padding-block: 0.35rem;
   color: var(--color-text-primary);
   transition: color var(--duration-fast) ease;
 }
@@ -120,7 +97,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: var(--space-2);
   height: 1px;
   background-color: var(--color-accent);
   transform: scaleX(0);
@@ -143,7 +120,7 @@
 .header-actions {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: var(--space-2);
 }
 
 @media (max-width: 639px) {
@@ -156,11 +133,19 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sharp);
   color: var(--color-text-primary);
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.nav-toggle:hover {
+  background-color: var(--color-bg-dark);
+  color: var(--color-text-inverse);
 }
 
 @media (min-width: 1024px) {
@@ -211,27 +196,30 @@ dialog::backdrop {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   border: 1px solid var(--color-border-inverse);
+  border-radius: var(--radius-sharp);
   color: var(--color-text-inverse);
 }
 
 .mobile-drawer__nav {
-  padding: var(--space-xl) var(--gutter);
+  padding: var(--space-8) var(--gutter);
   display: grid;
-  gap: var(--space-xs);
+  gap: var(--space-1);
 }
 
 .mobile-drawer__link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block: var(--space-md);
+  min-height: 48px;
+  padding-block: var(--space-3);
   border-bottom: 1px solid var(--color-border-inverse);
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 6vw, 2.25rem);
+  font-size: clamp(1.5rem, 6vw, 2rem);
   color: var(--color-text-inverse);
+  transition: color var(--duration-fast) ease;
 }
 
 .mobile-drawer :focus-visible,
@@ -244,10 +232,10 @@ dialog::backdrop {
 }
 
 .mobile-drawer__footer {
-  padding: var(--space-lg) var(--gutter);
+  padding: var(--space-6) var(--gutter);
   border-top: 1px solid var(--color-border-inverse);
   display: grid;
-  gap: var(--space-md);
+  gap: var(--space-3);
 }
 
 /* === BUTTONS === */
@@ -255,9 +243,9 @@ dialog::backdrop {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-xs);
+  gap: var(--space-2);
   min-height: 44px;
-  padding: 0.75rem 1.5rem;
+  padding: var(--space-3) var(--space-6);
   border: 1px solid transparent;
   border-radius: var(--radius-sharp);
   font-size: var(--text-xs);
@@ -277,8 +265,8 @@ dialog::backdrop {
 }
 
 .btn--sm {
-  min-height: 38px;
-  padding: 0.5rem 1rem;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
 }
 
 .btn--full {
@@ -322,23 +310,11 @@ dialog::backdrop {
 
 .btn-secondary-inverse {
   background-color: transparent;
-  border-color: var(--color-text-inverse);
+  border-color: var(--color-border-inverse);
   color: var(--color-text-inverse);
 }
 
 .btn-secondary-inverse:hover {
-  background-color: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-accent-contrast);
-}
-
-.btn-inverse {
-  background-color: var(--color-surface);
-  border-color: var(--color-surface);
-  color: var(--color-text-primary);
-}
-
-.btn-inverse:hover {
   background-color: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-accent-contrast);
@@ -362,7 +338,7 @@ dialog::backdrop {
   color: var(--color-accent-dark);
   border-top: 1px solid var(--color-border-inverse);
   border-bottom: 1px solid var(--color-accent-dark);
-  padding-block: 0.9rem;
+  padding-block: var(--space-4);
 }
 
 .marquee-track {
@@ -374,17 +350,18 @@ dialog::backdrop {
 .marquee-group {
   display: flex;
   align-items: center;
-  gap: var(--space-lg);
-  padding-right: var(--space-lg);
+  gap: var(--space-6);
+  padding-right: var(--space-6);
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.2em;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .marquee-dot {
-  color: var(--color-text-inverse);
+  color: var(--color-text-inverse-muted);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -415,14 +392,25 @@ dialog::backdrop {
   }
 }
 
-/* === EDITORIAL IMAGE & PLACEHOLDER FRAME (CLS = 0) === */
+/* === EDITORIAL IMAGE FRAME (CLS = 0, Inner Hairline Ring) === */
 .editorial-frame {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
   background-color: var(--color-bg-secondary);
-  border: 1px solid var(--color-border);
   overflow: hidden;
+}
+
+.editorial-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px var(--color-frame-ring);
+  pointer-events: none;
+}
+
+.section-dark .editorial-frame::after {
+  box-shadow: inset 0 0 0 1px var(--color-frame-ring-dark);
 }
 
 .editorial-frame--hero {
@@ -436,87 +424,17 @@ dialog::backdrop {
   object-position: top center;
 }
 
-.editorial-placeholder {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  width: 100%;
-  height: 100%;
-  padding: var(--space-md);
-  background-color: var(--color-bg-secondary);
-  background-image:
-    linear-gradient(to right, var(--color-border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-.editorial-placeholder::after {
-  content: "";
-  position: absolute;
-  inset: var(--space-sm);
-  border: 1px solid var(--color-border-strong);
-  opacity: 0.16;
-  pointer-events: none;
-}
-
-.editorial-placeholder__top {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-xs);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
-}
-
-.editorial-placeholder__silhouette {
-  position: relative;
-  z-index: 1;
-  margin: auto;
-  width: 44%;
-  max-width: 140px;
-  color: var(--color-text-primary);
-  opacity: 0.24;
-}
-
-.editorial-placeholder__meta {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  gap: 2px;
-  padding: var(--space-xs) var(--space-sm);
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-}
-
-.editorial-placeholder__path {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.6875rem;
-  color: var(--color-text-primary);
-  word-break: break-all;
-}
-
-.editorial-placeholder__dims {
-  font-size: 0.6875rem;
-  color: var(--color-text-muted);
-}
-
 /* === LOOKBOOK FILTER & CARDS === */
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-xs);
-  margin-bottom: var(--space-xl);
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
 }
 
 .filter-btn {
-  min-height: 40px;
-  padding: 0.5rem 1rem;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sharp);
   background-color: var(--color-surface);
@@ -570,28 +488,29 @@ dialog::backdrop {
 }
 
 .lookbook-card:hover .lookbook-card__media img {
-  transform: scale(1.03);
+  transform: scale(1.025);
 }
 
 .lookbook-card__badge {
   position: absolute;
-  top: var(--space-sm);
-  left: var(--space-sm);
+  top: var(--space-3);
+  left: var(--space-3);
   z-index: 2;
-  padding: 0.25rem 0.6rem;
+  padding: var(--space-1) var(--space-2);
   background-color: var(--color-bg-dark);
-  color: var(--color-accent-dark);
-  border: 1px solid var(--color-accent-dark);
+  color: var(--color-text-inverse);
+  border: 1px solid var(--color-border-inverse);
+  font-family: var(--font-mono);
   font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .lookbook-card__body {
   display: grid;
-  gap: var(--space-xs);
-  padding: var(--space-md);
+  gap: var(--space-2);
+  padding: var(--space-4);
   border-top: 1px solid var(--color-border);
 }
 
@@ -599,13 +518,15 @@ dialog::backdrop {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--space-xs);
+  gap: var(--space-2);
 }
 
 .lookbook-card__id {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   color: var(--color-text-muted);
 }
 
@@ -613,16 +534,20 @@ dialog::backdrop {
   font-family: var(--font-display);
   font-size: 1.25rem;
   font-weight: 500;
+  line-height: 1.15;
   color: var(--color-text-primary);
 }
 
 .lookbook-card__meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-xs);
-  padding-top: var(--space-xs);
+  gap: var(--space-2);
+  padding-top: var(--space-2);
   border-top: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--text-xs);
   color: var(--color-text-secondary);
 }
@@ -634,8 +559,8 @@ dialog::backdrop {
 
 /* === LIGHTBOX MODAL === */
 .lightbox-dialog {
-  width: min(980px, calc(100vw - 1.5rem));
-  max-height: calc(100dvh - 1.5rem);
+  width: min(980px, calc(100vw - var(--space-6)));
+  max-height: calc(100dvh - var(--space-6));
   margin: auto;
   padding: 0;
   overflow-y: auto;
@@ -680,7 +605,6 @@ dialog::backdrop {
 }
 
 .lightbox-media .editorial-frame {
-  border: 0;
   height: 100%;
 }
 
@@ -688,26 +612,29 @@ dialog::backdrop {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--space-lg);
-  padding: clamp(1.15rem, 3vw, 2rem);
+  gap: var(--space-6);
+  padding: clamp(1rem, 3vw, 2rem);
 }
 
 .lightbox-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--space-md);
+  gap: var(--space-4);
 }
 
 .lightbox-close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  min-width: 44px;
+  min-height: 44px;
   flex-shrink: 0;
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sharp);
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
 }
 
 .lightbox-close:hover {
@@ -717,25 +644,26 @@ dialog::backdrop {
 
 .lightbox-title {
   font-size: var(--text-2xl);
-  margin-top: var(--space-xs);
+  margin-top: var(--space-2);
 }
 
 .lightbox-specs {
   display: grid;
-  gap: var(--space-sm);
-  padding-block: var(--space-md);
+  gap: var(--space-3);
+  padding-block: var(--space-4);
   border-block: 1px solid var(--color-border);
 }
 
 .lightbox-spec {
   display: grid;
-  gap: 2px;
+  gap: var(--space-1);
 }
 
 .lightbox-spec__label {
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-text-muted);
 }
@@ -745,9 +673,14 @@ dialog::backdrop {
   color: var(--color-text-primary);
 }
 
+.lightbox-spec__value--mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
 .lightbox-actions {
   display: grid;
-  gap: var(--space-xs);
+  gap: var(--space-2);
 }
 
 /* === SERVICES MATRIX CARDS === */
@@ -755,29 +688,32 @@ dialog::backdrop {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--space-lg);
-  padding: var(--space-xl);
+  gap: var(--space-6);
+  padding: var(--space-8);
   background-color: var(--color-surface);
   border-right: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
 }
 
 .service-card__index {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  color: var(--color-accent);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--color-text-muted);
 }
 
 .service-card__title {
   font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 500;
-  margin-top: var(--space-xs);
+  line-height: 1.15;
+  margin-top: var(--space-2);
 }
 
 .service-card__desc {
-  margin-top: var(--space-sm);
+  margin-top: var(--space-3);
   font-size: var(--text-sm);
   color: var(--color-text-secondary);
 }
@@ -786,19 +722,23 @@ dialog::backdrop {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: var(--space-sm);
-  padding-top: var(--space-md);
+  gap: var(--space-4);
+  padding-top: var(--space-4);
   border-top: 1px solid var(--color-border);
   font-size: var(--text-xs);
 }
 
 .service-card__meta strong {
   display: block;
+  margin-top: var(--space-1);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--text-sm);
   color: var(--color-text-primary);
 }
 
 .service-card__meta span {
+  display: block;
   color: var(--color-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -826,8 +766,9 @@ dialog::backdrop {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-sm);
-  padding: var(--space-md) var(--space-lg);
+  gap: var(--space-3);
+  min-height: 48px;
+  padding: var(--space-4) var(--space-6);
   background-color: var(--color-bg-secondary);
   color: var(--color-text-secondary);
   font-size: var(--text-xs);
@@ -836,7 +777,9 @@ dialog::backdrop {
   text-transform: uppercase;
   text-align: left;
   border-bottom: 1px solid var(--color-border);
-  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
 }
 
 @media (min-width: 640px) {
@@ -854,27 +797,28 @@ dialog::backdrop {
 }
 
 .tab-btn__tag {
+  font-family: var(--font-mono);
   font-size: 0.6875rem;
-  opacity: 0.75;
+  opacity: 0.8;
 }
 
 .booking-form-wrap {
-  padding: clamp(1.25rem, 3vw, 2.5rem);
+  padding: clamp(1rem, 3vw, 2.5rem);
 }
 
 .form-section-title {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.375rem;
   font-weight: 500;
-  padding-bottom: var(--space-xs);
+  padding-bottom: var(--space-2);
   border-bottom: 1px solid var(--color-border);
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--space-4);
 }
 
 .form-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-md);
+  gap: var(--space-4);
 }
 
 @media (min-width: 640px) {
@@ -888,7 +832,7 @@ dialog::backdrop {
 
 .field {
   display: grid;
-  gap: 0.35rem;
+  gap: var(--space-1);
   align-content: start;
 }
 
@@ -904,6 +848,11 @@ dialog::backdrop {
   color: var(--color-text-primary);
 }
 
+.unit-label {
+  font-family: var(--font-mono);
+  text-transform: lowercase;
+}
+
 .field-hint {
   font-size: var(--text-xs);
   color: var(--color-text-muted);
@@ -912,13 +861,20 @@ dialog::backdrop {
 .input {
   width: 100%;
   min-height: 44px;
-  padding: 0.625rem 0.85rem;
+  padding: var(--space-2) var(--space-3);
   background-color: var(--color-surface-elevated);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sharp);
   font-size: var(--text-base);
   color: var(--color-text-primary);
-  transition: border-color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+  transition:
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.input[type="number"] {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 @media (min-width: 640px) {
@@ -944,7 +900,7 @@ textarea.input {
 }
 
 .field-error {
-  min-height: 1rem;
+  min-height: var(--space-4);
   font-size: var(--text-xs);
   color: var(--color-error);
 }
@@ -954,9 +910,9 @@ textarea.input {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-md);
-  margin-block: var(--space-lg) var(--space-md);
-  padding: var(--space-md);
+  gap: var(--space-4);
+  margin-block: var(--space-6) var(--space-4);
+  padding: var(--space-4);
   background-color: var(--color-bg-secondary);
   border: 1px solid var(--color-border);
 }
@@ -968,13 +924,17 @@ textarea.input {
 }
 
 .unit-toggle__btn {
-  min-height: 36px;
-  padding: 0.35rem 0.9rem;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-text-secondary);
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
 }
 
 .unit-toggle__btn[aria-pressed="true"] {
@@ -987,9 +947,9 @@ textarea.input {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-md);
-  margin-top: var(--space-xl);
-  padding-top: var(--space-lg);
+  gap: var(--space-4);
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
   border-top: 1px solid var(--color-border);
 }
 
@@ -1002,19 +962,20 @@ textarea.input {
 
 /* Booking Confirmation Summary */
 .booking-summary {
-  margin-top: var(--space-xl);
-  padding: var(--space-xl);
+  margin-top: var(--space-8);
+  padding: var(--space-8);
   background-color: var(--color-success-bg);
   border: 1px solid var(--color-success);
   display: grid;
-  gap: var(--space-md);
+  gap: var(--space-4);
 }
 
 .booking-summary__preview {
-  padding: var(--space-md);
+  padding: var(--space-4);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--text-xs);
   white-space: pre-wrap;
   word-break: break-word;
@@ -1025,7 +986,7 @@ textarea.input {
 .booking-summary__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-sm);
+  gap: var(--space-3);
 }
 
 /* === FAQ ACCORDION (<button aria-expanded>) === */
@@ -1046,14 +1007,16 @@ textarea.input {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-md);
+  gap: var(--space-4);
   width: 100%;
-  padding: var(--space-lg) 0;
+  min-height: 48px;
+  padding: var(--space-6) 0;
   text-align: left;
   font-family: var(--font-display);
   font-size: clamp(1.125rem, 1.8vw, 1.375rem);
   font-weight: 500;
   color: var(--color-text-primary);
+  transition: color var(--duration-fast) ease;
 }
 
 .faq-trigger:hover,
@@ -1062,9 +1025,8 @@ textarea.input {
 }
 
 .faq-trigger__icon {
-  position: relative;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
   transition: transform var(--duration-fast) var(--ease-editorial);
 }
@@ -1074,33 +1036,35 @@ textarea.input {
 }
 
 .faq-panel {
-  padding-bottom: var(--space-lg);
+  padding-bottom: var(--space-6);
   color: var(--color-text-secondary);
   font-size: var(--text-base);
-  max-width: 72ch;
 }
 
 /* === FLOATING WHATSAPP CONCIERGE === */
 .whatsapp-float {
   position: fixed;
-  right: var(--space-md);
-  bottom: var(--space-md);
+  right: var(--space-4);
+  bottom: var(--space-4);
   z-index: var(--z-floating);
   display: inline-flex;
   align-items: center;
-  gap: var(--space-xs);
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 48px;
   min-height: 48px;
-  padding: 0.65rem 1.05rem;
+  padding: var(--space-3) var(--space-4);
   background-color: var(--color-whatsapp);
   color: var(--color-accent-contrast);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sharp);
-  box-shadow: var(--shadow-subtle);
   font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  transition: background-color var(--duration-fast) ease, transform var(--duration-fast) ease;
+  transition:
+    background-color var(--duration-fast) ease,
+    transform var(--duration-fast) ease;
 }
 
 .whatsapp-float:hover {
@@ -1113,6 +1077,6 @@ textarea.input {
     display: none;
   }
   .whatsapp-float {
-    padding: 0.75rem;
+    padding: var(--space-3);
   }
 }
