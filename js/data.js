@@ -6,9 +6,10 @@
 
 export const SITE_CONFIG = {
   brandName: 'Byens Designs',
-  whatsappNumber: '234XXXXXXXXXX', // Replace with digits only, e.g. '2348012345678'
-  studioAddress: '[STUDIO_ADDRESS]',
-  cityLocation: '[CITY, NIGERIA]',
+  whatsappNumber: '2348129557351',
+  whatsappDisplay: '+234 812 955 7351',
+  studioAddress: 'Dong, Jos South',
+  cityLocation: 'Plateau State, Nigeria',
   email: 'hello@byensdesigns.com',
   instagramHandle: '@byensdesigns',
   instagramUrl: 'https://instagram.com/byensdesigns',

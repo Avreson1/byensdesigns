@@ -34,7 +34,10 @@ function hydrateBrandConfig() {
     el.textContent = SITE_CONFIG.cityLocation;
   }
   for (const el of document.querySelectorAll('[data-brand-location]')) {
-    el.textContent = `${SITE_CONFIG.studioAddress} • ${SITE_CONFIG.cityLocation}`;
+    el.textContent = `${SITE_CONFIG.studioAddress}, ${SITE_CONFIG.cityLocation}`;
+  }
+  for (const el of document.querySelectorAll('[data-brand-phone]')) {
+    el.textContent = SITE_CONFIG.whatsappDisplay;
   }
   for (const el of document.querySelectorAll('[data-brand-email]')) {
     el.textContent = SITE_CONFIG.email;
