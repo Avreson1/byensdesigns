@@ -196,7 +196,11 @@ h4 {
 }
 
 .section-dark .eyebrow {
-  color: var(--color-text-inverse);
+  color: var(--color-accent-dark);
+}
+
+.section-dark :focus-visible {
+  outline-color: var(--color-accent-dark);
 }
 
 /* Screen Reader Only */

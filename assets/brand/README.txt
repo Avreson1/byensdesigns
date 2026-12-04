@@ -1,8 +1,6 @@
-BYENS DESIGNS — BRAND LOGO DROP-IN FOLDER
+BYENS DESIGNS — BRAND ASSETS
 
-Place the following files here when ready:
-1. logo.svg        (Dark logo for light header, recommended 160x40 viewBox)
-2. logo-light.svg  (Light/inverse logo for dark footer, recommended 160x40 viewBox)
-3. favicon.svg     (Square brand mark for browser tab icon)
-
-Then uncomment the matching <link> / <img> tags in index.html.
+Active Brand Files:
+1. logo.webp        (Official #7B2BB8 purple transparent mark for light header, 360x204)
+2. logo-light.webp  (Official #F3FF00 yellow transparent mark for dark mobile drawer & footer, 360x204)
+3. favicon.png      (128x128 square #7B2BB8 on #F3FF00 brand icon)

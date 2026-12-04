@@ -1,38 +1,44 @@
 /* ==========================================================================
-   BYENS DESIGNS — CENTRALIZED DESIGN TOKENS
+   BYENS DESIGNS — CENTRALIZED DESIGN TOKENS (OFFICIAL BRAND PALETTE)
    Single source of truth for brand palette, typography, spacing, and motion.
    ========================================================================== */
 
-/* === SWAP BRAND SCHEME HERE ===
-   Replace ONLY the hex/rgba values below to apply the official Byens Designs
-   brand palette across the entire website in under 60 seconds.
-   ========================================================================== */
 :root {
+  /* === OFFICIAL BYENS DESIGNS BRAND TOKENS === */
+  --color-brand-purple: #7B2BB8;       /* Primary brand color — light CTAs, active tabs, highlights */
+  --color-brand-purple-dark: #5D1F8E;  /* Hover/pressed state for primary buttons */
+  --color-brand-yellow: #F3FF00;       /* High-energy accent — dark-section highlights, marquee, badges */
+  --color-brand-yellow-hover: #DCE800; /* Subtle deepened yellow hover on dark sections */
+
   /* Core Surfaces & Grounds */
-  --color-bg-primary: #F6F4EF;       /* Warm Alabaster — main page canvas */
-  --color-bg-secondary: #ECE8DF;     /* Soft Stone — subtle alternating bands */
-  --color-bg-dark: #0E0E0E;          /* Deep Obsidian — dark editorial blocks & footer */
-  --color-surface: #FFFFFF;          /* Crisp Ivory/White — cards, inputs, modals */
-  --color-surface-elevated: #FAF9F6; /* Elevated paper surface */
-  --color-surface-dark: #181818;     /* Charcoal — dark surface cards & overlays */
+  --color-bg-primary: #F8F7F4;         /* Clean neutral light canvas */
+  --color-bg-secondary: #EFECE6;       /* Soft warm neutral alternating band */
+  --color-bg-dark: #0E0E0E;            /* Deep obsidian canvas — Hero, Marquee, Process, Footer */
+  --color-surface: #FFFFFF;            /* Crisp white — cards, inputs, modals */
+  --color-surface-elevated: #FAF9F6;   /* Elevated paper surface */
+  --color-surface-dark: #181818;       /* Charcoal — dark surface containers */
 
-  /* Typography Colors */
-  --color-text-primary: #0E0E0E;     /* Primary editorial ink */
-  --color-text-secondary: #4A4742;   /* Muted ink for body captions & metadata */
-  --color-text-muted: #6E6A63;       /* Subtle labels (WCAG AA compliant on #F6F4EF) */
-  --color-text-inverse: #F6F4EF;     /* Text on dark surfaces */
-  --color-text-inverse-muted: #BDB8AE;
+  /* Typography Colors (WCAG AA/AAA Compliant) */
+  --color-text-primary: #141414;       /* Primary ink on light canvas */
+  --color-text-secondary: #4B4843;     /* Secondary ink on light canvas */
+  --color-text-muted: #66625B;         /* Muted metadata ink on light canvas */
+  --color-text-inverse: #F8F7F4;       /* Primary ink on obsidian canvas */
+  --color-text-inverse-muted: #C7C3BC; /* Muted ink on obsidian canvas */
 
-  /* Brand Accent & Interactive States */
-  --color-accent: #9E1B24;           /* Bold Crimson — primary CTA & editorial accent */
-  --color-accent-hover: #7D141C;     /* Deepened Crimson — hover/active state */
-  --color-accent-contrast: #FFFFFF;  /* Text on accent background */
-  --color-accent-tint: rgba(158, 27, 36, 0.08);
+  /* Semantic Accent Mappings */
+  --color-accent: var(--color-brand-purple);
+  --color-accent-hover: var(--color-brand-purple-dark);
+  --color-accent-contrast: #FFFFFF;
+  --color-accent-tint: rgba(123, 43, 184, 0.08);
+
+  --color-accent-dark: var(--color-brand-yellow);
+  --color-accent-dark-hover: var(--color-brand-yellow-hover);
+  --color-accent-dark-contrast: var(--color-bg-dark);
 
   /* Architectural Hairline Borders & Dividers */
-  --color-border: #D8D2C7;           /* 1px architectural hairline on light bg */
-  --color-border-strong: #0E0E0E;    /* High-contrast structural rule */
-  --color-border-inverse: rgba(246, 244, 239, 0.2);
+  --color-border: #DCD7CE;
+  --color-border-strong: #141414;
+  --color-border-inverse: rgba(248, 247, 244, 0.22);
 
   /* Semantic Feedback */
   --color-success: #1D5E3A;
@@ -40,8 +46,8 @@
   --color-error: #B31B1B;
   --color-error-bg: rgba(179, 27, 27, 0.08);
 
-  /* Overlays & Scrims */
-  --color-backdrop: rgba(14, 14, 14, 0.78);
+  /* Overlays & Concierge */
+  --color-backdrop: rgba(14, 14, 14, 0.8);
   --color-whatsapp: #128C7E;
   --color-whatsapp-hover: #0E6F64;
 
