@@ -134,10 +134,10 @@ function createLookbookCard(item, onOpen) {
 
   const price = document.createElement('span');
   price.className = 'lookbook-card__price';
-  price.textContent = item.startingPrice;
+  price.textContent = `${item.startingPrice} • ${item.negotiableRange}`;
 
   const turnaround = document.createElement('span');
-  turnaround.textContent = `Turnaround: ${item.turnaround}`;
+  turnaround.textContent = item.turnaround;
 
   meta.append(price, turnaround);
   body.append(top, title, meta);
@@ -204,7 +204,7 @@ export function initLookbook() {
     titleEl.textContent = item.title;
     idEl.textContent = item.id;
     notesEl.textContent = item.fabricNotes;
-    priceEl.textContent = item.startingPrice;
+    priceEl.textContent = `${item.startingPrice} (${item.negotiableRange})`;
     turnaroundEl.textContent = item.turnaround;
 
     lightbox.showModal();

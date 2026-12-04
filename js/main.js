@@ -85,10 +85,12 @@ function renderServices() {
 
     const priceWrap = document.createElement('div');
     const priceLabel = document.createElement('span');
-    priceLabel.textContent = 'Starting From';
+    priceLabel.textContent = 'Commission Range';
     const priceVal = document.createElement('strong');
     priceVal.textContent = service.startingPrice;
-    priceWrap.append(priceLabel, priceVal);
+    const negNote = document.createElement('span');
+    negNote.textContent = service.negotiableRange;
+    priceWrap.append(priceLabel, priceVal, negNote);
 
     const timeWrap = document.createElement('div');
     const timeLabel = document.createElement('span');
